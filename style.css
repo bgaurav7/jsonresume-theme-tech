@@ -116,40 +116,31 @@ h2.sectionName {
 }
 
 /*
- * Company / degree + dates: float layout (right edge ≈ Word right-tab), not table/flex.
- * Title + date (projects, awards, …): same pattern.
+ * Company / degree + dates: flex row (date pinned right). Floats are NOT used:
+ * Chromium paints floats before in-flow text, which put every company/date
+ * line ahead of the candidate name in the PDF text stream (breaks ATS reading order).
+ * Flex items are painted in DOM order.
  */
 .blockHeader {
   display: block;
   margin-bottom: 1px;
 }
 
-.blockHeader::after,
-.metaRow::after {
-  content: "";
-  /* Safer clearfix than `display: table` for PDF/ATS extraction */
-  display: block;
-  clear: both;
-}
-
 .blockHeader.blockHeaderInlineMeta {
-  display: block;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
   width: 100%;
-  overflow: hidden;
 }
 
 .blockHeader.blockHeaderInlineMeta h3.title {
-  float: left;
-  /* Patents/Projects titles sit left of a long, nowrap dateLine.
-     Keep the title wide enough to avoid wrapping while still leaving
-     space for the right-aligned date text. */
-  max-width: calc(100% - 12em);
+  flex: 1 1 auto;
   padding-right: 0.5em;
   min-width: 0;
 }
 
 .blockHeader.blockHeaderInlineMeta .dateLine {
-  float: right;
+  flex: none;
   margin-top: 0;
   text-align: right;
   white-space: nowrap;
@@ -188,18 +179,17 @@ h3.subSectionName {
 }
 
 .metaRow {
-  display: block;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
   width: 100%;
   margin-top: 1px;
-  overflow: hidden;
 }
 
 .metaRow .companyLine,
 .metaRow .degree,
 .metaRow .position {
-  float: left;
-  clear: left;
-  max-width: calc(100% - 14em);
+  flex: 1 1 auto;
   padding-right: 1em;
   min-width: 0;
   margin: 0;
@@ -207,7 +197,7 @@ h3.subSectionName {
 }
 
 .metaRow .dateLine {
-  float: right;
+  flex: none;
   margin-top: 0;
   text-align: right;
   white-space: nowrap;
@@ -292,16 +282,17 @@ h3.subSectionName {
 }
 
 .sectionContent ul > li {
-  position: relative;
   padding-left: 1.15em;
   margin-bottom: 1px;
   color: var(--resume-body);
 }
 
+/* Inline (not absolutely positioned) so the bullet precedes its text in the PDF stream */
 .sectionContent ul > li::before {
   content: "\2022";
-  position: absolute;
-  left: 0;
+  display: inline-block;
+  width: 1.15em;
+  margin-left: -1.15em;
   color: var(--resume-accent);
   font-weight: normal;
 }
