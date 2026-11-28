@@ -12,6 +12,17 @@ function validateArray(arr) {
   return arr !== undefined && arr !== null && arr instanceof Array && arr.length > 0;
 }
 
+var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+// "2025-06" or "2025-06-01" -> "Jun 2025"; other values (e.g. "2016") pass through.
+function formatDate(value) {
+  var match = /^(\d{4})-(\d{2})(-\d{2})?$/.exec(String(value));
+  var month = match && MONTHS[Number(match[2]) - 1];
+  return month ? month + " " + match[1] : value;
+}
+
+Handlebars.registerHelper("date", formatDate);
+
 function render(resume) {
   PREPEND_SUMMARY_CATEGORIES.forEach(function(category) {
     if (resume[category] !== undefined) {

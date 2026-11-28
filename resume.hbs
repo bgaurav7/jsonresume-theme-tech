@@ -38,7 +38,7 @@
   {{#if resume.basics._showExecutiveSummary}}
   <div class='summaryBlock'>
     <h2 class='sectionName'>
-      <span>Executive Summary</span>
+      <span>{{#if resume.meta.summaryTitle}}{{resume.meta.summaryTitle}}{{else}}Executive Summary{{/if}}</span>
     </h2>
     <div class='sectionContent'>
       {{#if resume.basics.summary}}<p class='summary summaryProse'>{{{resume.basics.summary}}}</p>{{/if}}
@@ -69,7 +69,7 @@
 	            {{#if name}}<div class='companyLine'><span class='companyName'>{{{name}}}</span>{{#if location}}, {{{location}}}{{/if}}</div>{{/if}}
 	            {{#if startDate}}
 	            <div class='dateLine'>
-	              <span class='date'>{{#if startDate}}{{startDate}}{{/if}} - {{#if endDate}}{{endDate}}{{else}}Present{{/if}}</span>
+	              <span class='date'>{{#if startDate}}{{date startDate}}{{/if}} - {{#if endDate}}{{date endDate}}{{else}}Present{{/if}}</span>
 	            </div>
 	            {{/if}}
 	          </div>
@@ -111,7 +111,7 @@
           </h3>
           {{#if startDate}}
           <div class='dateLine'>
-            <span class='date'>{{startDate}} - {{#if endDate}}{{endDate}}{{else}}Present{{/if}}</span>
+            <span class='date'>{{date startDate}} - {{#if endDate}}{{date endDate}}{{else}}Present{{/if}}</span>
           </div>
           {{/if}}
         </div>
@@ -196,7 +196,7 @@
             {{#if studyType}}<div class='degree'><em>{{{studyType}}}{{#if area}} ({{{area}}}){{/if}}</em></div>{{/if}}
             {{#if startDate}}
             <div class='dateLine'>
-              <span class='date'>{{startDate}} - {{#if endDate}}{{endDate}}{{else}}Present{{/if}}</span>
+              <span class='date'>{{date startDate}} - {{#if endDate}}{{date endDate}}{{else}}Present{{/if}}</span>
             </div>
             {{/if}}
           </div>
@@ -314,7 +314,7 @@
             {{#if position}}<div class='position'><strong>{{{position}}}</strong></div>{{/if}}
             {{#if startDate}}
             <div class='dateLine'>
-              <span class='date'>{{#if startDate}}{{startDate}}{{/if}} - {{#if endDate}}{{endDate}}{{else}}Present{{/if}}</span>
+              <span class='date'>{{#if startDate}}{{date startDate}}{{/if}} - {{#if endDate}}{{date endDate}}{{else}}Present{{/if}}</span>
             </div>
             {{/if}}
           </div>

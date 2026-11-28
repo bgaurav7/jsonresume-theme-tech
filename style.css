@@ -516,6 +516,15 @@ ul.coursesList {
   /* Keep role/company header with the start of its body; bullets may continue on next page. */
   .sectionContent > div > .blockHeader,
   .sectionContent > div > .publicationHeader {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  /* Never end a page between a role header, its intro and the first bullet. */
+  .jobBlock > .summary {
+    break-inside: avoid;
     break-after: avoid;
     page-break-after: avoid;
   }
