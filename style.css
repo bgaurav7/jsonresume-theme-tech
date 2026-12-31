@@ -535,3 +535,8 @@ ul.coursesList {
     page-break-inside: avoid;
   }
 }
+
+/* No location: drop the separator that would otherwise start the line. */
+.headerContact .contactLocation:empty + .contactSep {
+  display: none;
+}
